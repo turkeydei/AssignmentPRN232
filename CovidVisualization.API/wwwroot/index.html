@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Worldwide Visualization</title>
+    <meta name="description" content="COVID-19 global statistics dashboard – OData API + Interactive Visualization">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="header-left">
+                <span class="header-virus">🦠</span>
+                <div>
+                    <h1>COVID-19 Global Visualization</h1>
+                    <span class="header-sub"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ── World Map Section ── -->
+        <section class="section map-section">
+            <h2 class="section-title"># of Cases World wide</h2>
+
+            <div class="map-layout">
+                <!-- Filter on left -->
+                <div class="filters map-filters" id="mapFilters">
+                    <button class="filter-btn active" data-metric="Confirmed">Confirmed</button>
+                    <button class="filter-btn" data-metric="Active">Active</button>
+                    <button class="filter-btn" data-metric="Recovered">Recovered</button>
+                    <button class="filter-btn" data-metric="Deaths">Deaths</button>
+                    <button class="filter-btn" data-metric="DailyIncrease">Daily Increase</button>
+                </div>
+
+                <!-- Map on right -->
+                <div id="worldMap"></div>
+            </div>
+        </section>
+
+        <!-- ── Treemap Section ── -->
+        <section class="section treemap-section">
+            <h2 class="section-title">Treemap of Countries</h2>
+            <p class="section-subtitle">
+                The Treemap shows the number of Cases in Different countries<br>
+                and their percent of total cases worldwide
+            </p>
+
+            <div class="treemap-layout">
+                <!-- Treemap on left -->
+                <div id="treemap"></div>
+
+                <!-- Filter on right -->
+                <div class="filters treemap-filters" id="treemapFilters">
+                    <button class="filter-btn active" data-metric="Confirmed">Confirmed</button>
+                    <button class="filter-btn" data-metric="Active">Active</button>
+                    <button class="filter-btn" data-metric="Recovered">Recovered</button>
+                    <button class="filter-btn" data-metric="Deaths">Deaths</button>
+                    <button class="filter-btn" data-metric="DailyIncrease">Daily Increase</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

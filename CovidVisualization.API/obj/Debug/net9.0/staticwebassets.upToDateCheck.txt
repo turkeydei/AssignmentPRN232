@@ -1,0 +1,6 @@
+wwwroot\index.html
+wwwroot\css\style.css
+wwwroot\js\app.js
+D:\SE184016\Assignment 1\CovidVisualization.API\wwwroot\index.html
+D:\SE184016\Assignment 1\CovidVisualization.API\wwwroot\css\style.css
+D:\SE184016\Assignment 1\CovidVisualization.API\wwwroot\js\app.js

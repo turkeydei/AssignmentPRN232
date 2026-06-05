@@ -1,0 +1,234 @@
+/* ============================================
+   COVID-19 Dashboard
+   Tone: Light/trắng giống đề, accent tím-xanh
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f4f6fb;
+    color: #2d3748;
+    min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────── */
+header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 60%, #553c9a 100%);
+    padding: 14px 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-virus {
+    font-size: 1.8rem;
+}
+
+header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+
+.header-sub {
+    display: block;
+    font-size: 0.73rem;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2px;
+    font-weight: 400;
+}
+
+/* ── Main ────────────────────────────────── */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ── Section wrapper ─────────────────────── */
+.section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(44, 82, 130, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    text-align: center;
+    margin-bottom: 18px;
+    letter-spacing: -0.2px;
+}
+
+.section-subtitle {
+    font-size: 0.82rem;
+    color: #718096;
+    text-align: center;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    margin-top: -10px;
+}
+
+/* ── Map layout: filters LEFT | map RIGHT ── */
+.map-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.map-filters {
+    display: flex;
+    flex-direction: row;         /* horizontal row giống đề */
+    flex-wrap: wrap;
+    gap: 6px;
+    align-self: flex-start;
+    margin-right: 16px;
+    padding-top: 4px;
+    min-width: 380px;
+}
+
+#worldMap {
+    flex: 1;
+    height: 440px;
+    min-width: 0;
+}
+
+/* ── Treemap layout: treemap LEFT | filters RIGHT ── */
+.treemap-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+#treemap {
+    height: 620px;
+    position: relative;
+    min-width: 0;
+    flex: 1;
+}
+
+.treemap-filters {
+    display: flex;
+    flex-direction: column;      /* vertical list giống đề */
+    gap: 6px;
+    min-width: 110px;
+    align-self: flex-start;
+    padding-top: 4px;
+}
+
+/* ── Filter Buttons ─────────────────────── */
+.filter-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e0;
+    background: #ffffff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: #4a5568;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.filter-btn:hover {
+    background: #ebf4ff;
+    border-color: #2c5282;
+    color: #1e3a5f;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #2c5282, #553c9a);
+    color: #ffffff;
+    border-color: transparent;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(44, 82, 130, 0.3);
+}
+
+/* ── Treemap cells (D3) ─────────────────── */
+.treemap-cell {
+    position: absolute;
+    overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: opacity 0.18s, transform 0.18s;
+    padding: 1px;
+}
+
+.treemap-cell:hover {
+    opacity: 0.82;
+    z-index: 2;
+}
+
+.treemap-cell .country-name {
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1.2;
+}
+
+.treemap-cell .country-value {
+    font-size: 0.68rem;
+    margin-top: 2px;
+    opacity: 0.9;
+}
+
+.treemap-cell .country-pct {
+    font-size: 0.62rem;
+    opacity: 0.9;
+    line-height: 1;
+    font-weight: 600;
+}
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width: 900px) {
+    .map-layout {
+        flex-direction: column;
+    }
+    .map-filters {
+        flex-direction: row;
+        min-width: unset;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    #worldMap { height: 320px; width: 100%; }
+
+    .treemap-layout {
+        flex-direction: column-reverse;
+    }
+    .treemap-filters {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    #treemap { height: 380px; width: 100%; }
+}
